@@ -1,0 +1,64 @@
+class TextEditor:
+    def __init__(self):
+        self.document = ""
+        self.undo_stack = []
+        self.redo_stack = []
+
+    def make_change(self, change):
+        self.undo_stack.append(self.document)
+        self.document += change
+        self.redo_stack.clear()
+        print("\nchange made.")
+        self.display_state()
+
+    def undo_action(self):
+        if self.undo_stack:
+            self.redo_stack.append(self.document)
+            self.document = self.undo_stack.pop()
+            print("\nundo performed.")
+        else:
+            print("\nno more actions to undo.")
+        self.display_state()
+
+    def redo_action(self):
+        if self.redo_stack:
+            self.undo_stack.append(self.document)
+            self.document = self.redo_stack.pop()
+            print("\nredo performed.")
+        else:
+            print("\nno more actions to redo.")
+        self.display_state()
+
+    def display_state(self):
+        print("current document state:'" + self.document + "'")
+
+    def run_editor(self):
+        while True:
+            print("\n--- MENU ---")
+            print("1.make a change")
+            print("2.undo")
+            print("3.redo")
+            print("4.display document state")
+            print("5.exit")
+            choice = input("enter your choice:")
+
+            if choice == '1':
+                change = input("enter text to add:")
+                self.make_change(change)
+            elif choice == '2':
+                self.undo_action()
+            elif choice == '3':
+                self.redo_action()
+            elif choice == '4':
+                self.display_state()
+            elif choice == '5':
+                print("exiting...")
+                break
+            else:
+                print("invalid choice. try again.")
+
+
+# Run the editor
+editor = TextEditor()
+editor.run_editor()
+```[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)
